@@ -36,7 +36,7 @@ Returns: [`McpServer`](#mcpserver)
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `app` | `App` | The app that serves your API. Tool calls are sent into it. See [Frameworks](/docs/openapi-backend/mcp/frameworks). |
+| `app` | `App` | The app that serves your API, in this process. Tool calls are sent into it. A URL is not accepted. See [Frameworks](/docs/openapi-backend/mcp/frameworks). |
 | `transformResponse` | `function` | Without `app`: turns the value `api.handleRequest()` returns into a response. See [Anything else](/docs/openapi-backend/mcp/frameworks#anything-else). |
 | `basePath` | `string` | The path your app serves the API at. Default: `api.apiRoot` |
 | `access` | `'read'` or `'read-write'` | Whether write operations are exposed. Default: `'read'`. See [Reads and writes](/docs/openapi-backend/mcp/reads-and-writes). |
@@ -47,6 +47,7 @@ Returns: [`McpServer`](#mcpserver)
 | `allowedOrigins` | `string[]` | The [browser origins](/docs/openapi-backend/mcp/auth#browsers) allowed to call the endpoint. `'*'` allows any. Default: none |
 | `instructions` | `string` | The instructions sent to MCP clients. Default: generated from your API definition |
 | `maxResponseBytes` | `number` | The largest response body passed to the model in full. Default: `262144` |
+| `timeout` | `number` | How long a tool call waits for your app to answer, in milliseconds. `0` waits as long as it takes. Default: `30000` |
 | `legacy` | `boolean` | Also answer clients older than MCP 2026-07-28. Default: `true`. See [Protocol](#protocol). |
 
 Either `app` or `transformResponse` is required.
@@ -145,6 +146,7 @@ The OpenAPIBackend instance the server was created for.
 | `headers` | `object` | The HTTP headers. Names are matched in any case |
 | `body` | `string`, `Buffer` or parsed JSON | The request body |
 | `path` | `string` | The path of the request. Only needed to serve [OAuth metadata](#mcpprotectedresourcemetadatapath) |
+| `signal` | `AbortSignal` | Abort it when the client is gone, to stop the tool call it was waiting for. `mcp.node` and `mcp.fetch` set it for you |
 
 ## McpResponse
 
@@ -208,7 +210,7 @@ as `MCP_PROTOCOL_VERSION`, over the Streamable HTTP transport.
 | State | None. No sessions, no server-sent events |
 | Methods | `server/discover`, `tools/list`, `tools/call`, `ping` |
 | Capabilities | `tools` |
-| Older clients | With `legacy: true`, the `initialize` handshake of revisions `2025-11-25`, `2025-06-18` and `2025-03-26` is answered too, without a session |
+| Older clients | With `legacy: true`, the `initialize` handshake of revisions `2025-11-25` and `2025-06-18` is answered too, without a session |
 
 Resources, prompts, sampling and elicitation are not implemented.
 
@@ -220,7 +222,7 @@ Resources, prompts, sampling and elicitation are not implemented.
 | `202` | A notification was accepted. No body |
 | `400` | The body is not a JSON-RPC message, or the MCP headers are missing or disagree with it |
 | `401` | With `oauth`: the request has no credentials, or your API answered a tool call with `401` |
-| `403` | The `Origin` is not allowed |
+| `403` | The `Origin` is not allowed, or the request is a tool call of an MCP server |
 | `404` | The JSON-RPC method doesn't exist |
 | `405` | Not a `POST` request |
 | `413` | `mcp.node`: the body is larger than 4 MiB |

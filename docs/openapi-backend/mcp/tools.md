@@ -194,7 +194,8 @@ cut off, and the result says so:
 }
 ```
 
-Binary response bodies are left out, with their size.
+`bytes` is left out when the response didn't say how long it is. Binary response bodies are left out, with their
+size.
 
 :::tip
 
@@ -218,6 +219,7 @@ Mistakes the agent can fix come back as tool results marked as errors, written s
 | Arguments that fail validation | The validation errors by location, like `body.name: must be string` |
 | Your API responds with an error | The response: status, headers and body |
 | Your app throws | `The API failed to handle the request to getPets.` Never the error itself |
+| Your app doesn't answer in time | `getPets did not answer in 30 seconds. It may still complete.` |
 
 Arguments are validated against your definition **before** anything is sent to your app:
 

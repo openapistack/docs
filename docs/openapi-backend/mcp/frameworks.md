@@ -32,7 +32,8 @@ The server gives you one method per way of receiving a request. Pick the one you
 | [Anything else](#anything-else) | `mcp.handleRequest()` | an object with a `send(request)` method |
 
 The `app` option is the same one [`createTestClient()`](/docs/openapi-backend/testing/frameworks) takes. If your tests
-already use the test client, pass the same app.
+already use the test client, pass the same app. The one exception is a URL: the MCP server only calls an app in its
+own process.
 
 MCP clients send `POST` requests with a JSON body to the endpoint. The server is stateless, so there are no sessions
 to share between instances, and nothing to clean up.
@@ -320,6 +321,14 @@ called, and sends tool calls there. Two things follow from that:
   front of your public port.
 
 This is planned to be replaced with socketless calls before the MCP server leaves experimental.
+
+Every tool call carries the header `x-openapi-backend-mcp-call: 1`. The MCP endpoint refuses requests with that
+header, so a tool call can never be routed back into the MCP server. Anyone can send the header, so don't treat it as
+proof that a request is a tool call.
+
+A tool call waits 30 seconds for your app to answer. Change that with the
+[`timeout`](/docs/openapi-backend/mcp/reference#options) option. When the MCP client disconnects, the call it was
+waiting for is stopped.
 
 ## Serving several APIs
 

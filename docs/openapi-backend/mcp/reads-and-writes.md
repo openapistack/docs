@@ -149,6 +149,13 @@ const mcp = createMcpServer(api, {
 `classify` wins over `x-mcp`. Use it when you can't change the definition, or when a rule is easier to write than to
 repeat.
 
+:::caution
+
+`classify` has to answer right away. It can't be an `async` function. An operation it returns anything else for,
+like a promise, is hidden, and a warning is logged.
+
+:::
+
 ## One call tool
 
 To get one `call_operation` tool instead of two, set `split: false`:

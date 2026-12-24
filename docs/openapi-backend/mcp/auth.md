@@ -167,7 +167,7 @@ A break of any of these is a vulnerability. Please
 
 | | Guarantee |
 | --- | --- |
-| **Only your operations** | A tool call only ever reaches an operation of your definition that is exposed, and the one it names. Arguments can't steer a request to another route. |
+| **Only your operations** | A tool call only ever reaches an operation of your definition that is exposed, and the one it names. Arguments can't steer a request to another operation, or back to the MCP endpoint. |
 | **The read tool reads** | `call_read_operation` never calls an operation classified as a write. |
 | **Off means off** | With `access: 'read'`, no write is called. Operations with `access: none` can't be found, described or called. |
 | **Credentials out of reach** | Tool arguments can't set or override the credentials a call is made with, and credentials in response headers don't reach the model. |
@@ -183,6 +183,9 @@ A break of any of these is a vulnerability. Please
 - **The classification of your operations.** `GET` operations are treated as reads because your definition says
   `GET`. If one changes something, [say so](/docs/openapi-backend/mcp/reads-and-writes#the-x-mcp-extension).
 - **Secrets in response bodies.** Headers are filtered, bodies are not.
+- **Routes under your path templates.** The server checks calls against your definition. If the definition has
+  `GET /{collection}` and your app also serves `/admin` outside the definition, a call with `collection: 'admin'`
+  asks your app for `/admin`. Keep such routes somewhere a path template doesn't reach, or behind their own auth.
 - **Rate and size limits.** Bound them in your framework, as for any other route.
 - **Everything your API has to do anyway.** The MCP server calls your API. It doesn't make it secure. See
   [Security Best Practices](/docs/openapi-backend/security).
