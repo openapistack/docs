@@ -183,7 +183,11 @@ x-mcp:
 | `idempotent` | `boolean` | Whether calling it twice is the same as calling it once |
 | `destructive` | `boolean` | For writes: whether it can remove or overwrite something |
 
-Values the server doesn't understand are ignored.
+What other tools read from `x-mcp` as off hides an operation too, whatever `access` says: `x-mcp: false`,
+`enabled: false`, `hide: true` and `skip: true`. See
+[Definitions written for other tools](/docs/openapi-backend/mcp/reads-and-writes#definitions-written-for-other-tools).
+
+Other values the server doesn't understand are ignored. A misspelled `access: None` does not hide an operation.
 
 The `McpOperationExtension` type describes the extension, to typecheck definitions written in TypeScript.
 

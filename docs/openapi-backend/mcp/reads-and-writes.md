@@ -129,6 +129,42 @@ Hiding an operation from agents doesn't protect it. It is still part of your API
 
 :::
 
+### Definitions written for other tools
+
+Other tools read the `x-mcp` extension too, and have their own ways to say that an operation is not for agents.
+What is off for them is off here, so a definition you already wrote for one of them doesn't expose more than you
+meant it to:
+
+| In `x-mcp` | Read by | Here |
+| --- | --- | --- |
+| `hide: true`, `apiCalls.hide: true`, `docs.hide: true` | Redocly | Hidden. Nothing more specific brings it back |
+| `skip: true` | oapi-codegen-dd | Hidden. Nothing more specific brings it back |
+| `x-mcp: false` | openapi-mcp-generator, mcp-from-openapi | Hidden, unless something more specific says `x-mcp: true` |
+| `x-mcp: "false"`, `"no"`, `"off"`, `"0"` | openapi-mcp-generator | Hidden, unless something more specific says `x-mcp: true` |
+| `enabled: false` | mcp-from-openapi | Hidden, unless something more specific says `enabled: true` |
+
+They are read on an operation, a path item, the document root and in `info`.
+
+```yaml title="openapi.yml"
+openapi: 3.1.0
+# nothing is for agents ...
+x-mcp: false
+paths:
+  /pets:
+    get:
+      operationId: getPets
+      # ... except this
+      x-mcp: true
+    post:
+      operationId: createPet
+```
+
+A switch like `x-mcp: false` is undone the way its tool undoes it, with `true` or `enabled: true`. `access` alone
+doesn't bring an operation back, because the other tool would still leave it out. To say both, write
+`x-mcp: { enabled: true, access: read }`.
+
+Only these spellings are read. `hidden: true` or `hide: "true"` hide nothing.
+
 ## Classifying in code
 
 The `classify` option decides in code. It gets each
@@ -146,7 +182,7 @@ const mcp = createMcpServer(api, {
 });
 ```
 
-`classify` wins over `x-mcp`. Use it when you can't change the definition, or when a rule is easier to write than to
+`classify` wins over `x-mcp`, including the ways to hide an operation. Use it when you can't change the definition, or when a rule is easier to write than to
 repeat.
 
 :::caution
