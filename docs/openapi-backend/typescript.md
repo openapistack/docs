@@ -75,6 +75,17 @@ const updatePetHandler: OperationHandler<"updatePet"> = async (
 };
 ```
 
+Instead of annotating each argument, you can pass the handler argument types as the second type parameter:
+
+```ts
+const updatePetHandler: OperationHandler<
+  "updatePet",
+  [Request, Response]
+> = async (c, _req, res) => {
+  // ...
+};
+```
+
 You can also create a typed response util function using the `HandlerResponse` generic type to make sure the response is typed correctly:
 
 ```ts
@@ -93,9 +104,15 @@ export const replyJSON = <T>(
 Usage:
 
 ```ts
+import type { OperationHandler } from "./openapi.d.ts";
+import type { Request, Response } from "express";
 import { replyJSON } from "./utils";
 
-const getPetHandler: OperationHandler<"getPet"> = async (c) => {
+const getPetHandler: OperationHandler<"getPet"> = async (
+  c,
+  _req: Request,
+  res: Response
+) => {
   const petId = c.request.params.petId; // string
 
   const result = await db.getPetById(petId);
@@ -526,7 +543,7 @@ export type OperationHandlerResponse<operationId extends keyof Operations> =
   HandlerResponse<OperationResponse<operationId>>;
 export type OperationHandler<
   operationId extends keyof Operations,
-  HandlerArgs extends unknown[] = unknown[]
+  HandlerArgs extends unknown[] = any[]
 > = (
   ...params: [OperationContext<operationId>, ...HandlerArgs]
 ) => Promise<OperationHandlerResponse<operationId>>;
