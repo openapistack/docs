@@ -69,3 +69,9 @@ api.mockResponseForOperation("getPetById"); // => { status: 200, mock: { id: 1, 
 ```
 
 [See full Mock API example on Express](https://github.com/openapistack/openapi-backend/tree/examples/express-ts-mock)
+
+:::tip
+
+Mocking an API for frontend tests, or for developing in the browser without a backend? See [Testing with msw + openapi-backend mocks](/docs/examples/testing-react-with-jest-and-openapi-mocks).
+
+:::
