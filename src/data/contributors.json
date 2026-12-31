@@ -4,11 +4,11 @@
    "login": "anttiviljami",
    "avatar_url": "https://avatars.githubusercontent.com/u/6105650?v=4",
    "html_url": "https://github.com/anttiviljami",
-   "total": 1595,
+   "total": 1626,
    "repos": [
     {
      "repo": "openapistack/openapi-backend",
-     "contributions": 628
+     "contributions": 643
     },
     {
      "repo": "openapistack/openapi-client-axios",
@@ -16,15 +16,15 @@
     },
     {
      "repo": "openapistack/openapicmd",
-     "contributions": 284
+     "contributions": 289
     },
     {
      "repo": "openapistack/docs",
-     "contributions": 175
+     "contributions": 178
     },
     {
      "repo": "anttiviljami/dereference-json-schema",
-     "contributions": 30
+     "contributions": 38
     },
     {
      "repo": "anttiviljami/mock-json-schema",
@@ -121,6 +121,18 @@
    ]
   },
   {
+   "login": "bardrop",
+   "avatar_url": "https://avatars.githubusercontent.com/u/100354790?v=4",
+   "html_url": "https://github.com/bardrop",
+   "total": 5,
+   "repos": [
+    {
+     "repo": "openapistack/openapi-backend",
+     "contributions": 5
+    }
+   ]
+  },
+  {
    "login": "mikebolt",
    "avatar_url": "https://avatars.githubusercontent.com/u/2136767?v=4",
    "html_url": "https://github.com/mikebolt",
@@ -136,18 +148,6 @@
    "login": "AlexandrosLagios",
    "avatar_url": "https://avatars.githubusercontent.com/u/44926286?v=4",
    "html_url": "https://github.com/AlexandrosLagios",
-   "total": 4,
-   "repos": [
-    {
-     "repo": "openapistack/openapi-backend",
-     "contributions": 4
-    }
-   ]
-  },
-  {
-   "login": "bardrop",
-   "avatar_url": "https://avatars.githubusercontent.com/u/100354790?v=4",
-   "html_url": "https://github.com/bardrop",
    "total": 4,
    "repos": [
     {
@@ -449,6 +449,18 @@
    ]
   },
   {
+   "login": "PStarH",
+   "avatar_url": "https://avatars.githubusercontent.com/u/176644217?v=4",
+   "html_url": "https://github.com/PStarH",
+   "total": 2,
+   "repos": [
+    {
+     "repo": "openapistack/openapi-backend",
+     "contributions": 2
+    }
+   ]
+  },
+  {
    "login": "rowrowrowrow",
    "avatar_url": "https://avatars.githubusercontent.com/u/12718130?v=4",
    "html_url": "https://github.com/rowrowrowrow",
@@ -540,6 +552,18 @@
    "repos": [
     {
      "repo": "openapistack/openapi-client-axios",
+     "contributions": 1
+    }
+   ]
+  },
+  {
+   "login": "chaeho95",
+   "avatar_url": "https://avatars.githubusercontent.com/u/60441855?v=4",
+   "html_url": "https://github.com/chaeho95",
+   "total": 1,
+   "repos": [
+    {
+     "repo": "openapistack/openapi-backend",
      "contributions": 1
     }
    ]
@@ -715,6 +739,18 @@
    ]
   },
   {
+   "login": "inanna-malick",
+   "avatar_url": "https://avatars.githubusercontent.com/u/2675660?v=4",
+   "html_url": "https://github.com/inanna-malick",
+   "total": 1,
+   "repos": [
+    {
+     "repo": "openapistack/openapi-backend",
+     "contributions": 1
+    }
+   ]
+  },
+  {
    "login": "jej2003",
    "avatar_url": "https://avatars.githubusercontent.com/u/2874471?v=4",
    "html_url": "https://github.com/jej2003",
@@ -772,6 +808,18 @@
    "repos": [
     {
      "repo": "openapistack/openapi-client-axios",
+     "contributions": 1
+    }
+   ]
+  },
+  {
+   "login": "LucasHill",
+   "avatar_url": "https://avatars.githubusercontent.com/u/427333?v=4",
+   "html_url": "https://github.com/LucasHill",
+   "total": 1,
+   "repos": [
+    {
+     "repo": "openapistack/openapicmd",
      "contributions": 1
     }
    ]
@@ -933,6 +981,18 @@
      "contributions": 1
     }
    ]
+  },
+  {
+   "login": "ZhenyangZent",
+   "avatar_url": "https://avatars.githubusercontent.com/u/163997336?v=4",
+   "html_url": "https://github.com/ZhenyangZent",
+   "total": 1,
+   "repos": [
+    {
+     "repo": "openapistack/openapi-backend",
+     "contributions": 1
+    }
+   ]
   }
  ],
  "repos": [
@@ -944,5 +1004,5 @@
   "anttiviljami/mock-json-schema",
   "anttiviljami/glob-json-path"
  ],
- "generated_at": "2026-11-22"
+ "generated_at": "2026-12-31"
 }
